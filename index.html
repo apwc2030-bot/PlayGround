@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a22">
+  <title>Low Sun: The Amber Reach</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23e8ad70'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23151e22'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell" aria-label="Low Sun: The Amber Reach game">
+    <canvas id="game" aria-label="Game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Low Sun home"><span class="sun-mark"></span><span>LOW SUN <i>3.0</i></span></a>
+      <div class="chapter"><span class="live-dot"></span> FIELD NOTES <b>04 / THE AMBER REACH</b></div>
+      <button id="sound-toggle" class="icon-button" aria-label="Toggle sound" title="Sound on/off"><span class="sound-icon">♪</span></button>
+    </header>
+    <section class="mission-card" aria-live="polite">
+      <div class="eyebrow"><span class="eyebrow-line"></span> OPEN WORLD · COASTAL WILDS</div>
+      <h1>The Amber<br><em>Reach</em></h1>
+      <p class="mission-copy">A quiet place at the edge of the day.<br>Find the old signal before the light leaves.</p>
+      <div class="objective"><span class="objective-icon">✳</span><div><small>YOUR FIELD TASK</small><strong id="objective-text">Gather the sunshards <span id="shard-count">0 / 5</span></strong></div></div>
+      <div class="progress-track"><span id="progress-fill"></span></div>
+      <div class="mission-foot"><span>◷ &nbsp;<b id="time-label">GOLDEN HOUR</b></span><span>⌖ &nbsp; <b id="distance-label">-- M</b></span></div>
+    </section>
+    <aside class="hint-card" id="hint-card"><span class="hint-symbol">✦</span><span id="hint-text">A warm glint, somewhere beyond the ridge.</span></aside>
+    <div class="bottom-bar">
+      <div class="controls-legend"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span class="legend-label">MOVE</span><span class="keycap wide">SPACE</span><span class="legend-label">ECHO</span><span class="keycap">E</span><span class="legend-label">READ / USE</span></div>
+      <button id="map-toggle" class="map-toggle"><span class="map-glyph">⌗</span> <span>FIELD MAP</span><span class="map-state">M</span></button>
+    </div>
+    <div class="map-panel" id="map-panel" aria-label="Field map"><div class="map-title">FIELD MAP <small>NORTH ↑</small></div><canvas id="minimap" width="240" height="170"></canvas><div class="map-legend"><i class="map-player"></i> YOU <i class="map-goal"></i> LIGHTHOUSE <i class="map-shard"></i> SUNSHARD</div></div>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="touch-controls" class="touch-controls" aria-label="Touch controls">
+      <div class="dpad"><button data-dir="up" aria-label="Move up">▲</button><div><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div></div>
+      <div class="touch-actions"><button id="touch-echo">ECHO<span>HOLD</span></button><button id="touch-use">USE<span>NEARBY</span></button></div>
+    </div>
+    <div class="intro-screen" id="intro-screen">
+      <div class="intro-backdrop"></div>
+      <div class="intro-content">
+        <div class="intro-kicker"><span></span> A SMALL WORLD FOR THE LAST LIGHT</div>
+        <h2>LOW SUN <i>3.0</i></h2>
+        <p class="intro-sub">THE AMBER REACH</p>
+        <div class="intro-rule"></div>
+        <p class="intro-description">The tide has pulled away. The old beacon is dark.<br>Walk the coast, listen for what the land remembers,<br>and bring the light home.</p>
+        <button id="start-button" class="start-button">STEP INTO THE REACH <span>↗</span></button>
+        <div class="intro-controls">WASD / ARROWS TO WALK <b>·</b> SPACE TO ECHO <b>·</b> E TO INTERACT</div>
+      </div>
+      <div class="intro-coordinate">33° 41' N &nbsp; / &nbsp; 07° 12' W <span>— LOW TIDE</span></div>
+    </div>
+    <div class="ending-screen" id="ending-screen"><div class="ending-content"><div class="end-star">✳</div><div class="eyebrow">FIELD NOTE COMPLETE · 04 / THE AMBER REACH</div><h2>The coast<br><em>remembers.</em></h2><p>You brought the last light home.<br>The tide will turn. The beacon won't forget.</p><div class="end-stats" id="end-stats">5 SUNSHARDS <span>·</span> 00:00 WALKED</div><button id="again-button" class="start-button">WANDER AGAIN <span>↗</span></button></div></div>
+    <div class="pause-screen" id="pause-screen"><div><div class="eyebrow">THE WORLD IS WAITING</div><h2>Paused</h2><p>Press <b>ESC</b> to return to the Reach.</p></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
